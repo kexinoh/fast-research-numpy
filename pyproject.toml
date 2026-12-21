@@ -6,9 +6,9 @@ requires = [
 ]
 
 [project]
-name = "numpy"
+name = "fast-research-numpy"
 version = "2.7.0.dev0"
-description = "Fundamental package for array computing in Python"
+description = "不需要设置种子的 NumPy，做快科研专用 — Seedless True-Random NumPy for Fast Research"
 authors = [{name = "Travis E. Oliphant et al."}]
 maintainers = [
     {name = "NumPy Developers", email="numpy-discussion@python.org"},
@@ -95,11 +95,11 @@ numpy = 'numpy'
 hook-dirs = 'numpy:_pyinstaller_hooks_dir'
 
 [project.urls]
-homepage = "https://numpy.org"
-documentation = "https://numpy.org/doc/"
-source = "https://github.com/numpy/numpy"
-download = "https://pypi.org/project/numpy/#files"
-tracker = "https://github.com/numpy/numpy/issues"
+homepage = "https://github.com/kexinoh/fast-research-numpy"
+documentation = "https://github.com/kexinoh/fast-research-numpy#readme"
+source = "https://github.com/kexinoh/fast-research-numpy"
+download = "https://github.com/kexinoh/fast-research-numpy/releases"
+tracker = "https://github.com/kexinoh/fast-research-numpy/issues"
 "release notes" = "https://numpy.org/doc/stable/release"
 changelog = "https://github.com/numpy/numpy/tree/main/doc/changelog"
 
