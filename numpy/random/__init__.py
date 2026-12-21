@@ -20,6 +20,13 @@ PCG64
 PCG64DXSM
 Philox
 SFC64
+TRNG
+============================================= ===
+
+============================================= ===
+True random number generation module
+--------------------------------------------- ---
+trng
 ============================================= ===
 
 ============================================= ===
@@ -177,18 +184,19 @@ __all__ = [
 ]
 
 # add these for module-freeze analysis (like PyInstaller)
-from . import _bounded_integers, _common, _pickle
+from . import _bounded_integers, _common, _pickle, trng
 from ._generator import Generator, default_rng
 from ._mt19937 import MT19937
 from ._pcg64 import PCG64, PCG64DXSM
 from ._philox import Philox
 from ._sfc64 import SFC64
+from ._trng import TRNG
 from .bit_generator import BitGenerator, SeedSequence
 from .mtrand import *
 
 __all__ += ['Generator', 'RandomState', 'SeedSequence', 'MT19937',
-            'Philox', 'PCG64', 'PCG64DXSM', 'SFC64', 'default_rng',
-            'BitGenerator']
+            'Philox', 'PCG64', 'PCG64DXSM', 'SFC64', 'TRNG', 'trng',
+            'default_rng', 'BitGenerator']
 
 
 def __RandomState_ctor():

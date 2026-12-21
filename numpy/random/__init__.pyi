@@ -2,11 +2,13 @@ from typing import Final
 
 from numpy._pytesttester import PytestTester
 
+from . import trng as trng
 from ._generator import Generator, default_rng
 from ._mt19937 import MT19937
 from ._pcg64 import PCG64, PCG64DXSM
 from ._philox import Philox
 from ._sfc64 import SFC64
+from ._trng import TRNG
 from .bit_generator import BitGenerator, SeedSequence
 from .mtrand import (
     RandomState,
@@ -123,6 +125,8 @@ __all__ = [
     "PCG64",
     "PCG64DXSM",
     "SFC64",
+    "TRNG",
+    "trng",
     "default_rng",
     "BitGenerator",
 ]

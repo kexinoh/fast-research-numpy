@@ -58,6 +58,11 @@ if cy.version().version_compare('>=3.1.0')
   cython_args += ['-Xfreethreading_compatible=True']
 endif
 
+trng_deps = []
+if host_machine.system() == 'windows'
+  trng_deps += [cc.find_library('bcrypt')]
+endif
+
 # name, sources, extra c_args, extra static libs to link
 random_pyx_sources = [
   ['_bounded_integers', _bounded_integers_pyx, [], [npyrandom_lib, npymath_lib]],
@@ -68,6 +73,7 @@ random_pyx_sources = [
   ['_philox', ['_philox.pyx', 'src/philox/philox.c'], [], [npyrandom_lib]],
   ['_pcg64', ['_pcg64.pyx', 'src/pcg64/pcg64.c'], ['-U__GNUC_GNU_INLINE__'], [npyrandom_lib]],
   ['_sfc64', ['_sfc64.pyx', 'src/sfc64/sfc64.c'], [], [npyrandom_lib]],
+  ['_trng', ['_trng.pyx', 'src/trng/trng.c'], [], [npyrandom_lib]],
   ['bit_generator', 'bit_generator.pyx', [], [npyrandom_lib]],
   # The `fs.copyfile` usage here is needed because these two .pyx files import
   # from _bounded_integers,and its pxd file is only present in the build directory
@@ -81,11 +87,15 @@ random_pyx_sources = [
   ],
 ]
 foreach gen: random_pyx_sources
+  gen_deps = [np_core_dep]
+  if gen[0] == '_trng'
+    gen_deps += trng_deps
+  endif
   py.extension_module(gen[0],
     [gen[1], _cython_tree, _cython_tree_random],
     c_args: [c_args_random, gen[2]],
     include_directories: 'src',
-    dependencies: np_core_dep,
+    dependencies: gen_deps,
     link_with: gen[3],
     install: true,
     subdir: 'numpy/random',
@@ -111,11 +121,14 @@ py.install_sources(
     '_pickle.pyi',
     '_philox.pyi',
     '_sfc64.pyi',
+    '_trng.pyi',
     'bit_generator.pxd',
     'bit_generator.pyi',
     'c_distributions.pxd',
     'LICENSE.md',
     'mtrand.pyi',
+    'trng.py',
+    'trng.pyi',
   ],
   subdir: 'numpy/random'
 )
@@ -133,6 +146,7 @@ py.install_sources(
     'tests/test_regression.py',
     'tests/test_seed_sequence.py',
     'tests/test_smoke.py',
+    'tests/test_trng.py',
   ],
   subdir: 'numpy/random/tests',
   install_tag: 'tests'

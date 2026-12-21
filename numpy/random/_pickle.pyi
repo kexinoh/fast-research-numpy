@@ -6,6 +6,7 @@ from numpy.random._mt19937 import MT19937
 from numpy.random._pcg64 import PCG64, PCG64DXSM
 from numpy.random._philox import Philox
 from numpy.random._sfc64 import SFC64
+from numpy.random._trng import TRNG
 from numpy.random.bit_generator import BitGenerator
 from numpy.random.mtrand import RandomState
 
@@ -16,6 +17,7 @@ class _BitGenerators(TypedDict):
     PCG64DXSM: type[PCG64DXSM]
     Philox: type[Philox]
     SFC64: type[SFC64]
+    TRNG: type[TRNG]
 
 ###
 
@@ -31,6 +33,8 @@ def __bit_generator_ctor(bit_generator: Literal["PCG64DXSM"]) -> PCG64DXSM: ...
 def __bit_generator_ctor(bit_generator: Literal["Philox"]) -> Philox: ...
 @overload
 def __bit_generator_ctor(bit_generator: Literal["SFC64"]) -> SFC64: ...
+@overload
+def __bit_generator_ctor(bit_generator: Literal["TRNG"]) -> TRNG: ...
 @overload
 def __bit_generator_ctor[BitGeneratorT: BitGenerator](bit_generator: type[BitGeneratorT]) -> BitGeneratorT: ...
 def __generator_ctor(

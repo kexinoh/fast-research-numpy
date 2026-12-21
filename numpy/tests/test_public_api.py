@@ -134,6 +134,7 @@ PUBLIC_MODULES = ['numpy.' + s for s in [
     "polynomial.legendre",
     "polynomial.polynomial",
     "random",
+    "random.trng",
     "strings",
     "testing",
     "testing.overrides",
@@ -657,7 +658,7 @@ def test___module___attribute():
                 # skip cdef classes
                 if member.__name__ in (
                     "BitGenerator", "Generator", "MT19937", "PCG64", "PCG64DXSM",
-                    "Philox", "RandomState", "SFC64", "SeedSequence",
+                    "Philox", "RandomState", "SFC64", "SeedSequence", "TRNG",
                 ):
                     continue
 

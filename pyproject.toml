@@ -65,6 +65,7 @@ license-files = [
     'numpy/random/src/philox/LICENSE.md',                # BSD-3-Clause
     'numpy/random/src/sfc64/LICENSE.md',                 # MIT
     'numpy/random/src/splitmix64/LICENSE.md',            # CC0-1.0
+    'numpy/random/src/trng/LICENSE.md',                  # BSD-3-Clause
 ]
 # The license files below apply only to files in the repo and sdist, not to
 # installed `numpy` packages or wheels (build/doc tools don't affect the
